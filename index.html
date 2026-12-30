@@ -3,64 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<title>Pemberitahuan Layanan — Dimensi Network</title>
+<meta name="theme-color" content="#f3f0e9">
+<title>Pemberitahuan Layanan | Dimensi Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--surface:#121a2d;--line:rgba(181,199,232,.13);--muted:#9aa8c2;--white:#f5f7fc;--amber:#ffc66e;--blue:#8caaff}
+:root{--paper:#f3f0e9;--ink:#171b25;--blue:#2449e8;--orange:#ff7048;--muted:#74777e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;padding:28px 20px;display:grid;place-items:center;background:radial-gradient(ellipse at 18% 12%,#263c754a,transparent 38%),radial-gradient(ellipse at 90% 90%,#164d5940,transparent 32%),var(--bg);font-family:"DM Sans",sans-serif;color:var(--white)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 85%)}
-.page{width:min(100%,900px);position:relative}
-.header{display:flex;align-items:center;justify-content:space-between;margin:0 4px 22px}
-.brand{display:flex;align-items:center;gap:12px;font:800 13px Manrope,sans-serif;letter-spacing:.1em}
-.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9bb8ff,#5478e9);display:grid;place-items:center;box-shadow:0 8px 28px #587cf044}
-.brand small{display:block;margin-top:3px;color:#8192b1;font:700 9px "DM Sans";letter-spacing:.2em}
-.tag{font-size:10px;letter-spacing:.13em;font-weight:700;color:#9aa9c4}
-.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(22,32,54,.97),rgba(14,22,39,.98));box-shadow:0 32px 100px #0006}
-.card:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;right:-180px;top:-250px;background:#4b70e926;filter:blur(8px)}
-.inner{position:relative;padding:clamp(30px,6vw,66px);max-width:760px;margin:auto;text-align:center}
-.symbol{height:108px;width:108px;margin:0 auto 29px;border-radius:32px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#28385b,#182641);border:1px solid #a4baff2c;box-shadow:0 20px 55px #0003}
-.symbol:before{content:"";position:absolute;inset:-11px;border:1px solid #9ab2ff20;border-radius:39px}
-.symbol svg{width:54px;height:54px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffc66e35;background:#ffc66e12;color:#ffd18c;padding:9px 13px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.15em}
-.dot{width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 0 5px #ffc66e18}
-h1{font:800 clamp(34px,6vw,57px)/1.08 Manrope,sans-serif;letter-spacing:-.06em;margin:23px auto 15px;max-width:650px}
-h1 span{color:#a9bdff}
-.lead{max-width:570px;margin:0 auto;color:#aab6cc;font-size:14px;line-height:1.9}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:34px 0 25px}
-.message{display:flex;align-items:flex-start;gap:14px;text-align:left;max-width:570px;margin:0 auto;padding:18px 20px;border:1px solid var(--line);border-radius:17px;background:#ffffff05}
-.message-icon{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#a9bdff;background:#8caaff16}
-.message strong{display:block;font-size:12px;margin:1px 0 5px}
-.message p{margin:0;color:#9eabc2;font-size:11px;line-height:1.75}
-.bottom{margin-top:29px;color:#71819e;font-size:10px;letter-spacing:.04em}
-.bottom b{color:#aab8d1;font-weight:700}
-@media(max-width:560px){body{padding:16px 12px}.header{margin:0 4px 15px}.tag{font-size:8px}.card{border-radius:23px}.inner{padding:38px 22px 30px}.symbol{width:88px;height:88px;border-radius:27px;margin-bottom:25px}.symbol svg{width:46px;height:46px}.symbol:before{border-radius:34px}.lead{font-size:12px}.rule{margin:27px 0 20px}.message{padding:15px}.bottom{line-height:1.7}}
+html{min-height:100%;background:var(--paper)}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;padding:clamp(16px,4vw,54px)}
+.shell{width:min(1160px,100%);min-height:min(690px,calc(100svh - 40px));display:grid;grid-template-columns:1.04fr .96fr;background:#fffdfa;overflow:hidden;box-shadow:0 28px 90px #202b4618}
+.visual{position:relative;overflow:hidden;background:var(--blue);color:white;padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:space-between;min-height:590px}
+.visual:before{content:"";position:absolute;width:580px;height:580px;border:1px solid #ffffff20;border-radius:50%;right:-220px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff06,0 0 0 144px #ffffff04}
+.visual:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(130deg,#000,transparent 78%)}
+.brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;font:700 13px "Space Grotesk";letter-spacing:.12em}
+.brand-mark{height:38px;width:38px;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.visual-copy{position:relative;z-index:2;margin:50px 0}
+.visual-copy .overline{font-size:10px;font-weight:800;letter-spacing:.22em;color:#cbd5ff}
+.visual-copy h2{font:700 clamp(45px,6.6vw,78px)/.98 "Space Grotesk";letter-spacing:-.075em;margin:20px 0 18px;max-width:520px}
+.visual-copy h2 em{font-style:normal;color:#ffb08e}
+.visual-copy p{max-width:330px;margin:0;color:#d7defe;font-size:13px;line-height:1.85}
+.visual-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;font-size:10px;letter-spacing:.13em;color:#d0d9ff}
+.visual-foot span:last-child{font-weight:700}
+.content{padding:clamp(32px,5vw,66px);display:flex;flex-direction:column;justify-content:center}
+.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(45px,8vh,90px)}
+.topline span{font-size:10px;letter-spacing:.16em;font-weight:800}
+.status{display:inline-flex;align-items:center;gap:8px;color:#d65332;background:#fff0e9;padding:9px 12px;font-size:9px!important;border-radius:2px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.kicker{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:18px}
+h1{font:700 clamp(35px,4.2vw,53px)/1.04 "Space Grotesk";letter-spacing:-.065em;margin:0 0 22px;max-width:500px}
+h1 span{color:var(--blue)}
+.intro{font-size:14px;line-height:1.9;color:#666b74;max-width:450px;margin:0}
+.separator{height:1px;background:#e9e6df;margin:34px 0 25px}
+.instruction{display:grid;grid-template-columns:38px 1fr;gap:15px;align-items:start}
+.instruction-icon{height:38px;width:38px;background:#edf0ff;color:var(--blue);display:grid;place-items:center}
+.instruction strong{font-size:12px;display:block;margin:2px 0 7px}
+.instruction p{font-size:11px;line-height:1.85;color:#777b83;margin:0;max-width:400px}
+.footer{border-top:1px solid #e9e6df;margin-top:clamp(42px,7vh,72px);padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#92949a;font-size:9px;letter-spacing:.08em}
+.footer b{color:#30343d}
+@media(max-width:760px){body{padding:0;display:block}.shell{min-height:100svh;grid-template-columns:1fr}.visual{min-height:340px;padding:25px 26px}.visual-copy{margin:44px 0 35px}.visual-copy h2{font-size:clamp(48px,12vw,68px)}.visual-foot{font-size:9px}.content{padding:35px 27px 30px}.topline{margin-bottom:48px}h1{font-size:clamp(37px,10vw,48px)}.footer{margin-top:48px}}
+@media(min-width:761px) and (max-height:720px){.visual{min-height:560px}.topline{margin-bottom:35px}.footer{margin-top:40px}}
 </style>
 </head>
 <body>
-<main class="page">
-<header class="header">
-<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" width="23" height="23" fill="none"><path d="M3 9.5a14 14 0 0 1 18 0M6.5 13a8.5 8.5 0 0 1 11 0M10 16.5a3.2 3.2 0 0 1 4 0" stroke="#101a34" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.4" fill="#101a34"/></svg></span><span>DIMENSI NETWORK<small>INTERNET SERVICE</small></span></div>
-<div class="tag">PEMBERITAHUAN LAYANAN</div>
-</header>
-<section class="card">
-<div class="inner">
-<div class="symbol" aria-hidden="true">
-<svg viewBox="0 0 64 64" fill="none"><path d="M10 24c12-11 32-11 44 0M17 32c8-7 22-7 30 0M25 40c4-4 10-4 14 0" stroke="#9eb7ff" stroke-width="4" stroke-linecap="round"/><path d="M32 47v1" stroke="#9eb7ff" stroke-width="5" stroke-linecap="round"/><circle cx="47" cy="47" r="12" fill="#ffc66e"/><path d="M47 41v7M47 52v.5" stroke="#27304a" stroke-width="2.8" stroke-linecap="round"/></svg>
+<main class="shell">
+<section class="visual" aria-label="Dimensi Network">
+<div class="brand"><span class="brand-mark">D</span> DIMENSI NETWORK</div>
+<div class="visual-copy">
+<div class="overline">INTERNET SERVICE · CUSTOMER NOTICE</div>
+<h2>Koneksi<br>sedang<br><em>berhenti.</em></h2>
+<p>Kami ingin pengalaman internet Anda selalu berjalan lancar. Saat ini, layanan sedang tidak aktif sementara.</p>
 </div>
-<div class="eyebrow"><span class="dot"></span> STATUS LAYANAN: ISOLIR</div>
+<div class="visual-foot"><span>INFORMASI LAYANAN</span><span>01 — NOTICE</span></div>
+</section>
+<section class="content">
+<div class="topline"><span>DIMENSI NETWORK</span><span class="status">STATUS ISOLIR</span></div>
+<div class="kicker">PEMBERITAHUAN PENTING</div>
 <h1>Akses internet Anda <span>sementara dihentikan.</span></h1>
-<p class="lead">Mohon maaf, saat ini layanan internet Anda sedang dalam status isolir sehingga koneksi tidak dapat digunakan untuk sementara waktu.</p>
-<div class="rule"></div>
-<div class="message">
-<div class="message-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-<div><strong>Apa yang perlu dilakukan?</strong><p>Silakan hubungi penyedia layanan melalui kanal resmi yang biasa Anda gunakan untuk mendapatkan informasi dan bantuan aktivasi kembali.</p></div>
+<p class="intro">Untuk saat ini, koneksi internet belum dapat digunakan karena layanan berada dalam status isolir. Kami memahami hal ini dapat mengganggu aktivitas Anda dan mohon maaf atas ketidaknyamanannya.</p>
+<div class="separator"></div>
+<div class="instruction">
+<div class="instruction-icon" aria-hidden="true">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/></svg>
 </div>
-<div class="bottom">Terima kasih atas perhatian dan pengertian Anda.<br><b>DIMENSI NETWORK</b></div>
+<div><strong>Bagaimana cara mengaktifkan kembali?</strong><p>Silakan hubungi penyedia layanan melalui kanal resmi yang biasa Anda gunakan untuk memperoleh informasi dan bantuan aktivasi kembali.</p></div>
 </div>
+<div class="footer"><span>TERIMA KASIH ATAS PENGERTIAN ANDA</span><b>DIMENSI NETWORK ©</b></div>
 </section>
 </main>
 </body>
