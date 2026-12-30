@@ -73,7 +73,7 @@ footer b{color:#5b454d;white-space:nowrap}
 /* Animasi visual tetap aktif agar status isolir terlihat jelas. */
 
 /* Final layout polish */
-.card{width:min(660px,100%);border-radius:20px;box-shadow:0 24px 75px #0008}
+.card{width:min(660px,100%);border-radius:20px;box-shadow:0 24px 75px #0008}.card{animation:none!important}
 .inner{padding:clamp(24px,4.5vw,44px)}
 header{padding-bottom:22px}
 main{padding:34px 0 30px}
@@ -129,22 +129,40 @@ footer{padding-top:15px}
     const icon = document.querySelector('.disconnect');
     const svg = document.querySelector('.disconnect svg');
     const slash = document.querySelector('.signal-cut');
-    const arcs = document.querySelectorAll('.signal-arc');
-    if (!card || !icon || !svg || !slash) return;
-    if (card.dataset.motionReady === '1') return;
+    const arcs = [...document.querySelectorAll('.signal-arc')];
+    const dot = document.querySelector('.signal-dot');
+    const ambient = document.querySelector('.ambient');
+    if (!card || !icon || !svg || !slash || card.dataset.motionReady === '1') return;
     card.dataset.motionReady = '1';
-    const loop = (el, frames, duration, easing='ease-in-out') => {
-      if (el && el.animate) el.animate(frames, {duration, iterations: Infinity, easing});
+    const animate = (el, frames, duration, easing='ease-in-out', delay=0) => {
+      if (el && el.animate) el.animate(frames,{duration,delay,iterations:Infinity,easing});
     };
-    loop(card,[{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],4200);
-    loop(icon,[{transform:'scale(1)',boxShadow:'0 8px 18px #dc26261a'},{transform:'scale(1.09)',boxShadow:'0 16px 32px #dc262655'},{transform:'scale(1)',boxShadow:'0 8px 18px #dc26261a'}],1450);
-    loop(svg,[{transform:'translateY(1px) rotate(-2deg)'},{transform:'translateY(-4px) rotate(2deg)'},{transform:'translateY(1px) rotate(-2deg)'}],1100);
-    loop(slash,[{strokeDashoffset:100,opacity:0},{strokeDashoffset:0,opacity:1},{strokeDashoffset:100,opacity:0}],1450,'steps(1,end)');
-    arcs.forEach((arc,i)=>loop(arc,[{opacity:1,strokeDashoffset:0},{opacity:.12,strokeDashoffset:54},{opacity:1,strokeDashoffset:0}],1450,'steps(2,end)'));
-    const ambient=document.querySelector('.ambient');
-    loop(ambient,[{backgroundPosition:'0 0,0% 50%'},{backgroundPosition:'0 0,100% 50%'},{backgroundPosition:'0 0,0% 50%'}],9000);
+    // Calm ambient movement; keep the notice card completely still.
+    animate(ambient,[{backgroundPosition:'0 0,0% 50%'},{backgroundPosition:'0 0,100% 50%'},{backgroundPosition:'0 0,0% 50%'}],18000,'ease-in-out');
+    // Gentle breathing light around the connection symbol.
+    animate(icon,[
+      {boxShadow:'0 8px 20px #dc262612',backgroundColor:'#fff3f4'},
+      {boxShadow:'0 12px 27px #dc26262b',backgroundColor:'#ffecee'},
+      {boxShadow:'0 8px 20px #dc262612',backgroundColor:'#fff3f4'}
+    ],3200);
+    // Small vertical drift only: no rotation and no exaggerated bouncing.
+    animate(svg,[{transform:'translateY(0)'},{transform:'translateY(-2px)'},{transform:'translateY(0)'}],2600);
+    arcs.forEach((arc,i)=>animate(arc,[
+      {opacity:.95,strokeDashoffset:0},
+      {opacity:.3,strokeDashoffset:12},
+      {opacity:.95,strokeDashoffset:0}
+    ],2200,'ease-in-out',i*220));
+    animate(dot,[{opacity:1},{opacity:.45},{opacity:1}],1800);
+    // The diagonal break draws in, pauses briefly, then fades away.
+    animate(slash,[
+      {strokeDashoffset:100,opacity:0},
+      {strokeDashoffset:100,opacity:0,offset:.28},
+      {strokeDashoffset:0,opacity:1,offset:.52},
+      {strokeDashoffset:0,opacity:1,offset:.76},
+      {strokeDashoffset:100,opacity:0}
+    ],2600,'ease-in-out');
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
   else run();
 })();
 </script>
