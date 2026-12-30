@@ -26,11 +26,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#dc2626;border-radius:50%;box-shadow:0 0 0 0 #dc262655;animation:pulse 1.8s ease-out infinite}
 main{padding:clamp(34px,6vw,58px) 0 clamp(30px,5vw,44px)}
 .disconnect{width:112px;height:76px;margin:0 0 23px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;position:relative;overflow:hidden}
-.disconnect svg{width:76px;height:58px;overflow:visible}
-.signal-arc{fill:none;stroke:#dc2626;stroke-width:4;stroke-linecap:round;stroke-dasharray:54;stroke-dashoffset:0;animation:signalFade 2.4s ease-in-out infinite}
+.disconnect svg{width:76px;height:58px;overflow:visible;animation:signalBob 1.2s ease-in-out infinite}
+.signal-arc{fill:none;stroke:#dc2626;stroke-width:4;stroke-linecap:round;stroke-dasharray:54;stroke-dashoffset:0;opacity:1;animation:signalFade 1.5s steps(2,end) infinite}
 .signal-arc.arc2{animation-delay:.18s}.signal-arc.arc3{animation-delay:.36s}
-.signal-dot{fill:#dc2626;animation:dotBlink 2.4s ease-in-out infinite}
-.signal-cut{stroke:#991b1b;stroke-width:5;stroke-linecap:round;stroke-dasharray:70;stroke-dashoffset:70;animation:cutSignal 2.4s ease-in-out infinite}
+.signal-dot{fill:#dc2626;animation:dotBlink 1.5s steps(2,end) infinite}
+.signal-cut{stroke:#991b1b;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:cutSignal 1.5s steps(2,end) infinite}
 .disconnect:after{content:"";position:absolute;inset:-35%;background:linear-gradient(110deg,transparent 38%,#fff8 50%,transparent 62%);transform:translateX(-100%);animation:signalSweep 3.2s ease-in-out infinite}
 .eyebrow{color:var(--red-dark);font-size:10px;font-weight:800;letter-spacing:.19em;margin-bottom:17px}
 h1{font:700 clamp(36px,6.5vw,58px)/1.06 "Space Grotesk";letter-spacing:-.06em;margin:0;max-width:590px}
@@ -48,9 +48,10 @@ footer b{color:#5b454d;white-space:nowrap}
 @keyframes moveDark{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-38vw,-32vh,0) scale(1.28)}}
 @keyframes accentFlow{to{background-position:220% 0}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #dc262655}70%{box-shadow:0 0 0 7px #dc262600}100%{box-shadow:0 0 0 0 #dc262600}}
-@keyframes signalFade{0%,18%{opacity:1;stroke-dashoffset:0}42%,85%{opacity:.16;stroke-dashoffset:54}100%{opacity:1;stroke-dashoffset:0}}
-@keyframes dotBlink{0%,18%,100%{opacity:1}42%,85%{opacity:.22}}
-@keyframes cutSignal{0%,16%{stroke-dashoffset:70;opacity:0}36%,82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:70;opacity:0}}
+@keyframes signalBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}
+@keyframes signalFade{0%,35%{opacity:1;stroke-dashoffset:0}36%,85%{opacity:.08;stroke-dashoffset:54}86%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes dotBlink{0%,35%,86%,100%{opacity:1}36%,85%{opacity:.12}}
+@keyframes cutSignal{0%,35%{stroke-dashoffset:100;opacity:0}36%,85%{stroke-dashoffset:0;opacity:1}86%,100%{stroke-dashoffset:100;opacity:0}}
 @keyframes signalSweep{0%,12%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 @media(max-width:480px){
  body{padding:16px}
