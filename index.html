@@ -12,11 +12,16 @@
 :root{--paper:#f3f0e9;--ink:#171b25;--blue:#2449e8;--orange:#ff7048;--muted:#74777e}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--paper)}
-body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;padding:clamp(16px,4vw,54px)}
-.shell{width:min(1160px,100%);min-height:min(690px,calc(100svh - 40px));display:grid;grid-template-columns:1.04fr .96fr;background:#fffdfa;overflow:hidden;box-shadow:0 28px 90px #202b4618}
-.visual{position:relative;overflow:hidden;background:var(--blue);color:white;padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:space-between;min-height:590px}
-.visual:before{content:"";position:absolute;width:580px;height:580px;border:1px solid #ffffff20;border-radius:50%;right:-220px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff06,0 0 0 144px #ffffff04}
-.visual:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(130deg,#000,transparent 78%)}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;padding:clamp(16px,4vw,54px);overflow-x:hidden;position:relative}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+body:before{width:48vw;height:48vw;min-width:360px;min-height:360px;left:-18vw;top:-24vw;background:radial-gradient(circle at 40% 40%,#b9c7ff 0, #dce2ff55 38%,transparent 69%);animation:driftOne 19s ease-in-out infinite alternate}
+body:after{width:46vw;height:46vw;min-width:340px;min-height:340px;right:-20vw;bottom:-25vw;background:radial-gradient(circle at 45% 45%,#ffd4bd 0,#f7e6d855 40%,transparent 70%);animation:driftTwo 23s ease-in-out infinite alternate}
+.shell{position:relative;z-index:1;width:min(1160px,100%);min-height:min(690px,calc(100svh - 40px));display:grid;grid-template-columns:1.04fr .96fr;background:#fffdfa;overflow:hidden;box-shadow:0 28px 90px #202b4618}
+.visual{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#2449e8,#1e3bc0 58%,#192c94);color:white;padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:space-between;min-height:590px}
+.visual:before{content:"";position:absolute;z-index:-1;width:580px;height:580px;border:1px solid #ffffff25;border-radius:50%;right:-220px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 48px #ffffff09,0 0 0 96px #ffffff07,0 0 0 144px #ffffff05;animation:ringPulse 9s ease-in-out infinite}
+.visual:after{content:"";position:absolute;z-index:-1;inset:-40%;opacity:.22;pointer-events:none;background:conic-gradient(from 20deg at 50% 50%,transparent 0deg,#91a8ff55 65deg,transparent 130deg,#ffb08e35 205deg,transparent 280deg);animation:slowSpin 32s linear infinite}
+.visual-glow{position:absolute;z-index:-1;width:260px;height:260px;left:18%;top:25%;border-radius:50%;background:#89a3ff55;filter:blur(75px);animation:glowFloat 11s ease-in-out infinite alternate}
+.grid-glow{position:absolute;z-index:-1;inset:0;opacity:.12;pointer-events:none;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(130deg,#000,transparent 78%);animation:gridMove 18s linear infinite}
 .brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;font:700 13px "Space Grotesk";letter-spacing:.12em}
 .brand-mark{height:38px;width:38px;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center;font-size:18px}
 .visual-copy{position:relative;z-index:2;margin:50px 0}
@@ -26,11 +31,13 @@ body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:v
 .visual-copy p{max-width:330px;margin:0;color:#d7defe;font-size:13px;line-height:1.85}
 .visual-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;font-size:10px;letter-spacing:.13em;color:#d0d9ff}
 .visual-foot span:last-child{font-weight:700}
-.content{padding:clamp(32px,5vw,66px);display:flex;flex-direction:column;justify-content:center}
+.content{position:relative;isolation:isolate;overflow:hidden;padding:clamp(32px,5vw,66px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#fffdfa 0%,#fffdfa 64%,#f8f8ff 100%)}
+.content:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-210px;top:-190px;border-radius:50%;background:radial-gradient(circle,#c9d3ff99,transparent 70%);animation:contentFloat 13s ease-in-out infinite alternate}
+.content:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;left:-190px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,#ffd9c899,transparent 70%);animation:contentFloat 17s ease-in-out infinite alternate-reverse}
 .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(45px,8vh,90px)}
 .topline span{font-size:10px;letter-spacing:.16em;font-weight:800}
 .status{display:inline-flex;align-items:center;gap:8px;color:#d65332;background:#fff0e9;padding:9px 12px;font-size:9px!important;border-radius:2px}
-.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 #ff704855;animation:statusPulse 2s ease-out infinite}
 .kicker{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:18px}
 h1{font:700 clamp(35px,4.2vw,53px)/1.04 "Space Grotesk";letter-spacing:-.065em;margin:0 0 22px;max-width:500px}
 h1 span{color:var(--blue)}
@@ -42,13 +49,23 @@ h1 span{color:var(--blue)}
 .instruction p{font-size:11px;line-height:1.85;color:#777b83;margin:0;max-width:400px}
 .footer{border-top:1px solid #e9e6df;margin-top:clamp(42px,7vh,72px);padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#92949a;font-size:9px;letter-spacing:.08em}
 .footer b{color:#30343d}
+@keyframes driftOne{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18vw,15vh,0) scale(1.18)}}
+@keyframes driftTwo{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-16vw,-13vh,0) scale(1.2)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes ringPulse{0%,100%{opacity:.65;transform:translateY(-50%) scale(.97)}50%{opacity:1;transform:translateY(-50%) scale(1.04)}}
+@keyframes glowFloat{from{transform:translate(-12px,-8px) scale(.85)}to{transform:translate(90px,70px) scale(1.25)}}
+@keyframes gridMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(42px,42px,0)}}
+@keyframes contentFloat{from{transform:translate(0,0) scale(.9);opacity:.45}to{transform:translate(-45px,55px) scale(1.25);opacity:.9}}
+@keyframes statusPulse{0%{box-shadow:0 0 0 0 #ff704855}70%{box-shadow:0 0 0 7px #ff704800}100%{box-shadow:0 0 0 0 #ff704800}}
 @media(max-width:760px){body{padding:0;display:block}.shell{min-height:100svh;grid-template-columns:1fr}.visual{min-height:340px;padding:25px 26px}.visual-copy{margin:44px 0 35px}.visual-copy h2{font-size:clamp(48px,12vw,68px)}.visual-foot{font-size:9px}.content{padding:35px 27px 30px}.topline{margin-bottom:48px}h1{font-size:clamp(37px,10vw,48px)}.footer{margin-top:48px}}
 @media(min-width:761px) and (max-height:720px){.visual{min-height:560px}.topline{margin-bottom:35px}.footer{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="shell">
 <section class="visual" aria-label="Dimensi Network">
+<div class="visual-glow"></div><div class="grid-glow"></div>
 <div class="brand"><span class="brand-mark">D</span> DIMENSI NETWORK</div>
 <div class="visual-copy">
 <div class="overline">INTERNET SERVICE · CUSTOMER NOTICE</div>
