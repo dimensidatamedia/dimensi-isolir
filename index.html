@@ -25,6 +25,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:4px;background:#fef2f2;color:#b91c1c;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
 .status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#dc2626;border-radius:50%;box-shadow:0 0 0 0 #dc262655;animation:pulse 1.8s ease-out infinite}
 main{padding:clamp(34px,6vw,58px) 0 clamp(30px,5vw,44px)}
+.disconnect{width:112px;height:76px;margin:0 0 23px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;position:relative;overflow:hidden}
+.disconnect svg{width:76px;height:58px;overflow:visible}
+.signal-arc{fill:none;stroke:#dc2626;stroke-width:4;stroke-linecap:round;stroke-dasharray:54;stroke-dashoffset:0;animation:signalFade 2.4s ease-in-out infinite}
+.signal-arc.arc2{animation-delay:.18s}.signal-arc.arc3{animation-delay:.36s}
+.signal-dot{fill:#dc2626;animation:dotBlink 2.4s ease-in-out infinite}
+.signal-cut{stroke:#991b1b;stroke-width:5;stroke-linecap:round;stroke-dasharray:70;stroke-dashoffset:70;animation:cutSignal 2.4s ease-in-out infinite}
+.disconnect:after{content:"";position:absolute;inset:-35%;background:linear-gradient(110deg,transparent 38%,#fff8 50%,transparent 62%);transform:translateX(-100%);animation:signalSweep 3.2s ease-in-out infinite}
 .eyebrow{color:var(--red-dark);font-size:10px;font-weight:800;letter-spacing:.19em;margin-bottom:17px}
 h1{font:700 clamp(36px,6.5vw,58px)/1.06 "Space Grotesk";letter-spacing:-.06em;margin:0;max-width:590px}
 h1 span{color:var(--red)}
@@ -35,10 +42,16 @@ h1 span{color:var(--red)}
 .notice p{margin:0;color:#756970;font-size:12px;line-height:1.7}
 footer{border-top:1px solid #f1e9eb;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9b8f95;font-size:9px;font-weight:700;letter-spacing:.08em}
 footer b{color:#5b454d;white-space:nowrap}
-@keyframes bgShift{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}\n@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}\n@keyframes moveRed{0%{transform:translate3d(0,0,0) scale(.85)}100%{transform:translate3d(42vw,34vh,0) scale(1.25)}}
+@keyframes bgShift{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes moveRed{0%{transform:translate3d(0,0,0) scale(.85)}100%{transform:translate3d(42vw,34vh,0) scale(1.25)}}
 @keyframes moveDark{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-38vw,-32vh,0) scale(1.28)}}
 @keyframes accentFlow{to{background-position:220% 0}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #dc262655}70%{box-shadow:0 0 0 7px #dc262600}100%{box-shadow:0 0 0 0 #dc262600}}
+@keyframes signalFade{0%,18%{opacity:1;stroke-dashoffset:0}42%,85%{opacity:.16;stroke-dashoffset:54}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes dotBlink{0%,18%,100%{opacity:1}42%,85%{opacity:.22}}
+@keyframes cutSignal{0%,16%{stroke-dashoffset:70;opacity:0}36%,82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:70;opacity:0}}
+@keyframes signalSweep{0%,12%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 @media(max-width:480px){
  body{padding:16px}
  .card{border-radius:8px}
@@ -70,6 +83,9 @@ footer b{color:#5b454d;white-space:nowrap}
 </header>
 <main>
 <div class="eyebrow">PEMBERITAHUAN LAYANAN</div>
+<div class="disconnect" role="img" aria-label="Animasi simbol koneksi internet terputus">
+<svg viewBox="0 0 100 76" fill="none" aria-hidden="true"><path class="signal-arc arc3" d="M12 27 Q50 -5 88 27"/><path class="signal-arc arc2" d="M24 39 Q50 17 76 39"/><path class="signal-arc" d="M37 51 Q50 40 63 51"/><circle class="signal-dot" cx="50" cy="63" r="4"/><path class="signal-cut" d="M18 8 L82 68"/></svg>
+</div>
 <h1>Akses internet Anda <span>sementara dihentikan.</span></h1>
 <p class="description">Koneksi internet saat ini belum dapat digunakan karena layanan berada dalam status isolir. Kami memahami hal ini dapat mengganggu aktivitas Anda dan mohon maaf atas ketidaknyamanannya.</p>
 <div class="notice">
