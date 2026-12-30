@@ -3,34 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#180b10">
 <title>Pemberitahuan Layanan | Dimensi Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101827;--blue:#315cf5;--ink:#172033;--muted:#697386}
+:root{--bg:#180b10;--red:#dc2626;--red-dark:#991b1b;--ink:#21151a;--muted:#756970}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 12% 10%,#315cf52b,transparent 34%),radial-gradient(ellipse at 90% 90%,#7186b51a,transparent 30%),var(--navy);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center}
-.card{width:min(700px,100%);background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 28px 85px #0005}
-.accent{height:6px;background:linear-gradient(90deg,#315cf5,#7892ff)}
+body{margin:0;min-height:100vh;min-height:100svh;padding:24px;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;isolation:isolate;overflow-x:hidden}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,#7f1d1d55,transparent 55%)}
+.ambient:before,.ambient:after{content:"";position:absolute;width:65vmax;height:65vmax;border-radius:50%;filter:blur(65px);opacity:.48;will-change:transform}
+.ambient:before{left:-28vmax;top:-32vmax;background:radial-gradient(circle,#ef4444 0%,#991b1b55 38%,transparent 68%);animation:moveRed 19s ease-in-out infinite alternate}
+.ambient:after{right:-30vmax;bottom:-38vmax;background:radial-gradient(circle,#b91c1c 0%,#7f1d1d66 40%,transparent 70%);animation:moveDark 23s ease-in-out infinite alternate}
+.card{position:relative;width:min(700px,100%);background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 28px 85px #0007}
+.accent{height:6px;background:linear-gradient(90deg,#991b1b,#dc2626,#fb7185,#dc2626);background-size:220% 100%;animation:accentFlow 7s linear infinite}
 .inner{padding:clamp(25px,5.5vw,52px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:clamp(20px,4vw,30px);border-bottom:1px solid #edf0f5}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:clamp(20px,4vw,30px);border-bottom:1px solid #f1e9eb}
 .brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--ink)}
-.logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:6px;font:700 18px "Space Grotesk"}
-.status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:4px;background:#fff1ed;color:#c64d31;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
-.status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#ed704e;border-radius:50%}
+.logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:var(--red);color:white;border-radius:6px;font:700 18px "Space Grotesk"}
+.status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:4px;background:#fef2f2;color:#b91c1c;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#dc2626;border-radius:50%;box-shadow:0 0 0 0 #dc262655;animation:pulse 1.8s ease-out infinite}
 main{padding:clamp(34px,6vw,58px) 0 clamp(30px,5vw,44px)}
-.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.19em;margin-bottom:17px}
+.eyebrow{color:var(--red-dark);font-size:10px;font-weight:800;letter-spacing:.19em;margin-bottom:17px}
 h1{font:700 clamp(36px,6.5vw,58px)/1.06 "Space Grotesk";letter-spacing:-.06em;margin:0;max-width:590px}
-h1 span{color:var(--blue)}
+h1 span{color:var(--red)}
 .description{max-width:530px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
-.notice{margin-top:30px;padding:18px 19px;background:#f4f6fb;border-left:3px solid var(--blue);display:flex;gap:13px;align-items:flex-start}
-.notice-icon{width:30px;height:30px;flex:0 0 30px;border-radius:5px;background:#e5ebff;color:var(--blue);display:grid;place-items:center}
+.notice{margin-top:30px;padding:18px 19px;background:#fff5f5;border-left:3px solid var(--red);display:flex;gap:13px;align-items:flex-start}
+.notice-icon{width:30px;height:30px;flex:0 0 30px;border-radius:5px;background:#fee2e2;color:#b91c1c;display:grid;place-items:center}
 .notice strong{display:block;margin:1px 0 5px;font-size:12px}
-.notice p{margin:0;color:#687386;font-size:12px;line-height:1.7}
-footer{border-top:1px solid #edf0f5;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#929aaa;font-size:9px;font-weight:700;letter-spacing:.08em}
-footer b{color:#4c5668;white-space:nowrap}
+.notice p{margin:0;color:#756970;font-size:12px;line-height:1.7}
+footer{border-top:1px solid #f1e9eb;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9b8f95;font-size:9px;font-weight:700;letter-spacing:.08em}
+footer b{color:#5b454d;white-space:nowrap}
+@keyframes moveRed{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(32vw,24vh,0) scale(1.22)}}
+@keyframes moveDark{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-28vw,-20vh,0) scale(1.18)}}
+@keyframes accentFlow{to{background-position:220% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #dc262655}70%{box-shadow:0 0 0 7px #dc262600}100%{box-shadow:0 0 0 0 #dc262600}}
 @media(max-width:480px){
  body{padding:16px}
  .card{border-radius:8px}
@@ -48,9 +56,11 @@ footer b{color:#4c5668;white-space:nowrap}
  footer{font-size:7px;letter-spacing:.045em;padding-top:14px}
 }
 @media(max-width:350px){.inner{padding:20px 16px}.brand{font-size:9px}.status{font-size:7px;padding:7px 6px}footer{font-size:6.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
 <div class="card">
 <div class="accent"></div>
 <div class="inner">
