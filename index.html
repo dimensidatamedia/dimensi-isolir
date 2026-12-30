@@ -9,50 +9,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#101827;--blue:#315cf5;--ink:#172033;--muted:#697386}
+:root{--navy:#101827;--blue:#315cf5;--ink:#172033;--muted:#697386}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;padding:28px;background:var(--navy);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 10%,#315cf52b,transparent 34%),radial-gradient(ellipse at 90% 90%,#7186b51a,transparent 30%)}
-.card{position:relative;width:min(760px,100%);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 30px 90px #0005}
-.accent{height:7px;background:linear-gradient(90deg,#315cf5 0%,#6684ff 60%,#a9b9ff 100%)}
-.inner{padding:clamp(28px,6vw,58px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:30px;border-bottom:1px solid #edf0f5}
-.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:800;letter-spacing:.13em;color:#172033}
-.logo{width:35px;height:35px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:6px;font:700 19px "Space Grotesk"}
-.status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:4px;background:#fff1ed;color:#c64d31;font-size:9px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
-.status:before{content:"";width:7px;height:7px;background:#ed704e;border-radius:50%}
-main{padding:clamp(38px,7vw,66px) 0 48px}
-.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:20px}
-h1{font:700 clamp(39px,7vw,64px)/1.04 "Space Grotesk";letter-spacing:-.065em;margin:0;max-width:610px}
+body{margin:0;min-height:100vh;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 12% 10%,#315cf52b,transparent 34%),radial-gradient(ellipse at 90% 90%,#7186b51a,transparent 30%),var(--navy);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center}
+.card{width:min(700px,100%);background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 28px 85px #0005}
+.accent{height:6px;background:linear-gradient(90deg,#315cf5,#7892ff)}
+.inner{padding:clamp(25px,5.5vw,52px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:clamp(20px,4vw,30px);border-bottom:1px solid #edf0f5}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--ink)}
+.logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:6px;font:700 18px "Space Grotesk"}
+.status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:4px;background:#fff1ed;color:#c64d31;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#ed704e;border-radius:50%}
+main{padding:clamp(34px,6vw,58px) 0 clamp(30px,5vw,44px)}
+.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.19em;margin-bottom:17px}
+h1{font:700 clamp(36px,6.5vw,58px)/1.06 "Space Grotesk";letter-spacing:-.06em;margin:0;max-width:590px}
 h1 span{color:var(--blue)}
-.description{max-width:540px;margin:24px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
-.notice{margin-top:38px;padding:20px 22px;background:#f4f6fb;border-left:3px solid var(--blue);display:flex;gap:15px;align-items:flex-start}
-.notice-icon{width:32px;height:32px;flex:0 0 32px;border-radius:5px;background:#e5ebff;color:var(--blue);display:grid;place-items:center}
-.notice strong{display:block;margin:1px 0 6px;font-size:12px}
-.notice p{margin:0;color:#687386;font-size:12px;line-height:1.75}
-footer{border-top:1px solid #edf0f5;padding-top:19px;display:flex;justify-content:space-between;gap:12px;color:#929aaa;font-size:9px;font-weight:700;letter-spacing:.1em}
-footer b{color:#4c5668}
-@media(max-width:520px){
- body{display:block;padding:0;background:#fff}
- body:before{display:none}
- .card{width:100%;min-height:100svh;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
- .accent{height:5px;flex:0 0 5px}
- .inner{flex:1;padding:25px 23px 22px;display:flex;flex-direction:column}
- header{align-items:center;flex-direction:row;gap:8px;padding-bottom:21px}
- .brand{gap:9px;font-size:10px;letter-spacing:.11em}
- .logo{width:32px;height:32px;font-size:17px}
- .status{padding:7px 9px;font-size:8px;letter-spacing:.08em}
- main{padding:clamp(54px,13vh,100px) 0 48px;flex:1}
- .eyebrow{font-size:9px;letter-spacing:.17em;margin-bottom:17px}
- h1{font-size:clamp(39px,10.8vw,49px);line-height:1.07;letter-spacing:-.06em}
- .description{font-size:13px;line-height:1.8;margin-top:20px}
- .notice{margin-top:29px;padding:17px 15px;gap:11px}
- .notice-icon{width:29px;height:29px;flex-basis:29px}
- .notice strong{font-size:11px;line-height:1.45}
- .notice p{font-size:11px;line-height:1.7}
- footer{padding-top:16px;font-size:8px;letter-spacing:.06em;align-items:center}
+.description{max-width:530px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
+.notice{margin-top:30px;padding:18px 19px;background:#f4f6fb;border-left:3px solid var(--blue);display:flex;gap:13px;align-items:flex-start}
+.notice-icon{width:30px;height:30px;flex:0 0 30px;border-radius:5px;background:#e5ebff;color:var(--blue);display:grid;place-items:center}
+.notice strong{display:block;margin:1px 0 5px;font-size:12px}
+.notice p{margin:0;color:#687386;font-size:12px;line-height:1.7}
+footer{border-top:1px solid #edf0f5;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#929aaa;font-size:9px;font-weight:700;letter-spacing:.08em}
+footer b{color:#4c5668;white-space:nowrap}
+@media(max-width:480px){
+ body{padding:16px}
+ .card{border-radius:8px}
+ .inner{padding:23px 20px}
+ .brand{font-size:10px;letter-spacing:.09em;gap:8px}
+ .logo{width:31px;height:31px;flex-basis:31px}
+ .status{font-size:8px;padding:7px 8px;letter-spacing:.07em}
+ main{padding:34px 0 30px}
+ .eyebrow{font-size:9px;margin-bottom:15px}
+ h1{font-size:clamp(35px,9.7vw,46px);line-height:1.08}
+ .description{font-size:13px;line-height:1.75;margin-top:17px}
+ .notice{margin-top:25px;padding:15px 13px;gap:10px}
+ .notice strong{font-size:11px}
+ .notice p{font-size:11px;line-height:1.65}
+ footer{font-size:7px;letter-spacing:.045em;padding-top:14px}
 }
-@media(max-width:360px){.inner{padding-left:18px;padding-right:18px}.brand{font-size:9px}.status{font-size:7px;padding:7px}.notice{gap:9px;padding:15px 12px}footer{font-size:7px}}
+@media(max-width:350px){.inner{padding:20px 16px}.brand{font-size:9px}.status{font-size:7px;padding:7px 6px}footer{font-size:6.5px}}
 </style>
 </head>
 <body>
