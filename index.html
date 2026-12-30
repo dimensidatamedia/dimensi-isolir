@@ -32,7 +32,27 @@ h1 span{color:var(--blue)}
 .notice p{margin:0;color:#687386;font-size:12px;line-height:1.75}
 footer{border-top:1px solid #edf0f5;padding-top:19px;display:flex;justify-content:space-between;gap:12px;color:#929aaa;font-size:9px;font-weight:700;letter-spacing:.1em}
 footer b{color:#4c5668}
-@media(max-width:520px){body{padding:15px}.inner{padding:25px 22px}header{align-items:flex-start;flex-direction:column;padding-bottom:23px}.status{align-self:flex-start}main{padding:39px 0 38px}h1{font-size:clamp(37px,11vw,51px)}.description{font-size:13px}.notice{padding:17px 15px;margin-top:30px}footer{font-size:8px}}
+@media(max-width:520px){
+ body{display:block;padding:0;background:#fff}
+ body:before{display:none}
+ .card{width:100%;min-height:100svh;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
+ .accent{height:5px;flex:0 0 5px}
+ .inner{flex:1;padding:25px 23px 22px;display:flex;flex-direction:column}
+ header{align-items:center;flex-direction:row;gap:8px;padding-bottom:21px}
+ .brand{gap:9px;font-size:10px;letter-spacing:.11em}
+ .logo{width:32px;height:32px;font-size:17px}
+ .status{padding:7px 9px;font-size:8px;letter-spacing:.08em}
+ main{padding:clamp(54px,13vh,100px) 0 48px;flex:1}
+ .eyebrow{font-size:9px;letter-spacing:.17em;margin-bottom:17px}
+ h1{font-size:clamp(39px,10.8vw,49px);line-height:1.07;letter-spacing:-.06em}
+ .description{font-size:13px;line-height:1.8;margin-top:20px}
+ .notice{margin-top:29px;padding:17px 15px;gap:11px}
+ .notice-icon{width:29px;height:29px;flex-basis:29px}
+ .notice strong{font-size:11px;line-height:1.45}
+ .notice p{font-size:11px;line-height:1.7}
+ footer{padding-top:16px;font-size:8px;letter-spacing:.06em;align-items:center}
+}
+@media(max-width:360px){.inner{padding-left:18px;padding-right:18px}.brand{font-size:9px}.status{font-size:7px;padding:7px}.notice{gap:9px;padding:15px 12px}footer{font-size:7px}}
 </style>
 </head>
 <body>
