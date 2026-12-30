@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1530">
+  <title>Layanan Internet Ditangguhkan</title>
+  <style>
+    :root{color-scheme:dark;--bg:#081225;--panel:#101f3b;--muted:#9fb0ca;--text:#f4f7ff;--blue:#5ca8ff;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#1a3b70 0,transparent 48%),linear-gradient(145deg,#071020,#0d1b34 65%,#101b32);color:var(--text);display:grid;place-items:center;padding:28px 16px}
+    .wrap{width:min(100%,560px)} .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;font-weight:750;letter-spacing:.08em;font-size:13px;color:#c8d8f1;text-transform:uppercase}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#62b2ff,#4c72ff);display:grid;place-items:center;box-shadow:0 8px 24px #397de755}
+    .card{background:linear-gradient(160deg,rgba(20,39,70,.97),rgba(13,27,51,.98));border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 28px 80px #0007}
+    .icon{width:76px;height:76px;margin:0 auto 22px;border-radius:24px;background:#ffb84d18;border:1px solid #ffb84d38;display:grid;place-items:center;color:#ffc36d}
+    h1{text-align:center;font-size:clamp(25px,5vw,32px);line-height:1.18;margin:0 0 12px;letter-spacing:-.04em}
+    .lead{text-align:center;color:var(--muted);line-height:1.65;margin:0 auto 25px;max-width:420px;font-size:14px}
+    .status{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffb84d14;border:1px solid #ffb84d35;border-radius:12px;padding:11px;color:#ffd18c;font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin-bottom:24px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#ffb84d;box-shadow:0 0 0 4px #ffb84d20}
+    .details{background:#09162b80;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px}
+    .detail{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:13px}.detail+.detail{border-top:1px solid var(--line)}.detail span{color:var(--muted)}.detail strong{text-align:right;font-weight:650;overflow-wrap:anywhere}.amount{color:#ffd18c;font-size:16px}
+    .note{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 22px}
+    .actions{display:grid;gap:10px}.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#55adff,#4779ff);color:white;box-shadow:0 9px 24px #397de733}.secondary{border:1px solid var(--line);color:#d7e5fa;background:#ffffff08}
+    footer{text-align:center;color:#7185a5;font-size:11px;line-height:1.6;margin:20px 10px 0}.tiny{font-size:11px;color:#7185a5;text-align:center;margin-top:15px}
+    @media(max-width:480px){.card{padding:27px 20px;border-radius:21px}.detail{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9.5a14 14 0 0 1 18 0M6.5 13a8.5 8.5 0 0 1 11 0M10 16.5a3.2 3.2 0 0 1 4 0" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.3" fill="white"/></svg></span>INFORMASI LAYANAN INTERNET</div>
+    <section class="card" aria-labelledby="title">
+      <div class="icon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 3 21 19H3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5M12 16.5v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="status"><i class="dot"></i> Layanan sementara diisolir</div>
+      <h1 id="title">Koneksi internet Anda ditangguhkan</h1>
+      <p class="lead">Mohon maaf, layanan internet untuk pelanggan ini sedang dinonaktifkan sementara. Silakan periksa informasi tagihan atau hubungi tim admin kami.</p>
+      <div class="details" aria-label="Informasi pelanggan">
+        <div class="detail"><span>Nama pelanggan</span><strong id="customer">Pelanggan WiFi</strong></div>
+        <div class="detail"><span>ID pelanggan</span><strong id="customerId">—</strong></div>
+        <div class="detail"><span>Tagihan</span><strong class="amount" id="amount">Hubungi admin</strong></div>
+        <div class="detail"><span>Jatuh tempo</span><strong id="dueDate">—</strong></div>
+      </div>
+      <p class="note">Jika Anda sudah melakukan pembayaran, mohon kirimkan bukti pembayaran kepada admin agar status layanan dapat diperiksa dan dipulihkan.</p>
+      <div class="actions">
+        <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Hubungi Admin via WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="javascript:window.location.reload()">Muat ulang halaman</a>
+      </div>
+      <p class="tiny">Terima kasih atas pengertian dan kerja sama Anda.</p>
+    </section>
+    <footer>Halaman informasi layanan pelanggan<br>Jika terjadi kesalahan status, silakan hubungi admin jaringan.</footer>
+  </main>
+  <script>
+    // GANTI nomor ini dengan nomor WhatsApp admin (format internasional tanpa +).
+    const NOMOR_WA_ADMIN = "6281234567890";
+    const params = new URLSearchParams(window.location.search);
+    const get = (key, fallback) => params.get(key)?.trim() || fallback;
+    const nama = get("nama", "Pelanggan WiFi");
+    const id = get("id", "—");
+    const tagihan = get("tagihan", "");
+    const tempo = get("tempo", "—");
+    document.getElementById("customer").textContent = nama;
+    document.getElementById("customerId").textContent = id;
+    document.getElementById("amount").textContent = tagihan ? "Rp " + Number(tagihan).toLocaleString("id-ID") : "Hubungi admin";
+    document.getElementById("dueDate").textContent = tempo;
+    const pesan = "Halo Admin, saya " + nama + " (ID: " + id + "). Layanan internet saya sedang diisolir. Mohon bantu cek status layanan saya.";
+    document.getElementById("waLink").href = "https://wa.me/" + NOMOR_WA_ADMIN + "?text=" + encodeURIComponent(pesan);
+  </script>
+</body>
+</html>
