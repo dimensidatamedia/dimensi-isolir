@@ -26,7 +26,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .status:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#dc2626;border-radius:50%;box-shadow:0 0 0 0 #dc262655;animation:pulse 1.8s ease-out infinite}
 main{padding:clamp(34px,6vw,58px) 0 clamp(30px,5vw,44px)}
 .disconnect{width:124px;height:94px;margin:0 0 27px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(145deg,#fff1f2,#ffe4e6);border:1px solid #fecdd3;position:relative;overflow:hidden;box-shadow:0 12px 28px #dc26261c,inset 0 1px #fff}
-.disconnect svg{width:86px;height:66px;overflow:visible;animation:signalBob 1.05s ease-in-out infinite!important;transform-origin:50% 50%;will-change:transform}
+.disconnect svg{width:86px;height:66px;overflow:visible;animation:signalBob .8s ease-in-out infinite!important;transform-origin:50% 50%;will-change:transform}.disconnect{animation:iconPulse 1.4s ease-in-out infinite!important;will-change:transform,box-shadow}
 .signal-arc{fill:none;stroke:#dc2626;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:54 100;stroke-dashoffset:0;opacity:1;animation:signalFade 1.15s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center}
 .signal-arc.arc2{animation-delay:.16s!important}.signal-arc.arc3{animation-delay:.32s!important}
 .signal-dot{fill:#dc2626;animation:dotBlink 1.15s ease-in-out infinite!important}
@@ -48,7 +48,7 @@ footer b{color:#5b454d;white-space:nowrap}
 @keyframes moveDark{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-38vw,-32vh,0) scale(1.28)}}
 @keyframes accentFlow{to{background-position:220% 0}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #dc262655}70%{box-shadow:0 0 0 7px #dc262600}100%{box-shadow:0 0 0 0 #dc262600}}
-@keyframes signalBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}
+@keyframes signalBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}\n@keyframes iconPulse{0%,100%{transform:scale(1);box-shadow:0 12px 28px #dc26261c,inset 0 1px #fff}50%{transform:scale(1.055);box-shadow:0 18px 36px #dc262644,inset 0 1px #fff}}
 @keyframes signalFade{0%,35%{opacity:1;stroke-dashoffset:0}36%,85%{opacity:.08;stroke-dashoffset:54}86%,100%{opacity:1;stroke-dashoffset:0}}
 @keyframes dotBlink{0%,35%,86%,100%{opacity:1}36%,85%{opacity:.12}}
 @keyframes cutSignal{0%,35%{stroke-dashoffset:100;opacity:0}36%,85%{stroke-dashoffset:0;opacity:1}86%,100%{stroke-dashoffset:100;opacity:0}}
@@ -70,7 +70,7 @@ footer b{color:#5b454d;white-space:nowrap}
  footer{font-size:7px;letter-spacing:.045em;padding-top:14px}
 }
 @media(max-width:350px){.inner{padding:20px 16px}.brand{font-size:9px}.status{font-size:7px;padding:7px 6px}footer{font-size:6.5px}}
-@media(prefers-reduced-motion:reduce){.ambient,.card,.accent{animation:none!important}.disconnect svg,.signal-arc,.signal-dot,.signal-cut,.disconnect:after,.status:before{animation-duration:2.8s!important;animation-iteration-count:infinite!important}}
+/* Animasi visual tetap aktif agar status isolir terlihat jelas. */
 </style>
 </head>
 <body>
