@@ -3,108 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1c">
-<title>Akses Internet Ditangguhkan | Dimensi Network</title>
+<meta name="theme-color" content="#f3f5f8">
+<title>Koneksi Dijeda — Dimensi Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080d1c;--panel:#101a30;--panel2:#0d172b;--line:rgba(169,190,226,.13);--muted:#91a2bf;--white:#f4f7ff;--cyan:#67d9ef;--blue:#688cff;--orange:#ffbd70}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:34px 18px;display:grid;place-items:center;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(57,106,207,.23),transparent 34%),radial-gradient(ellipse at 90% 85%,rgba(35,188,204,.12),transparent 32%),var(--bg);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.shell{position:relative;width:min(100%,960px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 8px 20px}
-.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.12em;font-size:12px}
-.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#75e5f1,#557cff);box-shadow:0 8px 28px #4b9cff38}
-.brand small{display:block;color:#7f92b3;font-size:9px;letter-spacing:.2em;font-weight:700;margin-top:3px}
-.secure{font-size:11px;color:#90a5c7;display:flex;align-items:center;gap:7px}.secure i{width:7px;height:7px;border-radius:50%;background:#59d8ad;box-shadow:0 0 0 4px #59d8ad18}
-.card{overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(20,33,58,.97),rgba(12,22,41,.98));box-shadow:0 35px 100px #0008;display:grid;grid-template-columns: .92fr 1.08fr}
-.visual{position:relative;min-height:590px;padding:42px 36px;background:radial-gradient(ellipse at 50% 34%,#244b83 0,transparent 48%),linear-gradient(155deg,#142b50,#0c1931 72%);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.visual:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #91c8ff19;border-radius:50%;left:50%;top:43%;transform:translate(-50%,-50%);box-shadow:0 0 0 36px #91c8ff08,0 0 0 72px #91c8ff05}
-.visual-label{position:relative;z-index:1;color:#a9c1e4;font-size:10px;letter-spacing:.2em;font-weight:800}
-.art{position:relative;z-index:1;display:grid;place-items:center;flex:1}
-.art svg{width:min(100%,310px);height:auto;filter:drop-shadow(0 22px 35px #0005)}
-.visual-bottom{position:relative;z-index:1}.visual-bottom strong{font:700 22px/1.25 Manrope,sans-serif;display:block;max-width:270px}.visual-bottom p{color:#9cb0d0;font-size:12px;line-height:1.7;margin:10px 0 0;max-width:290px}
-.content{padding:46px 46px 38px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{display:flex;align-items:center;gap:9px;color:var(--orange);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
-.pulse{width:8px;height:8px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 5px #ffbd701b}
-h1{font:800 clamp(29px,4vw,42px)/1.12 Manrope,sans-serif;letter-spacing:-.055em;margin:0 0 15px}
-.lead{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 27px;max-width:440px}
-.info-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.info-head b{font-size:11px;letter-spacing:.12em;color:#d9e5fa}.info-head span{font-size:10px;color:#7185a8}
-.details{border:1px solid var(--line);border-radius:17px;background:#0813268a;padding:7px 17px;margin-bottom:20px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;font-size:12px}.item+.item{border-top:1px solid var(--line)}.item span{color:#8fa1bf}.item strong{text-align:right;font-weight:700;overflow-wrap:anywhere}.amount{color:#ffd092;font-size:15px}
-.hint{display:flex;gap:11px;align-items:flex-start;color:#9aabc6;font-size:11px;line-height:1.7;margin:0 0 22px}.hint svg{flex:0 0 17px;margin-top:1px;color:#6fc8e9}
-.actions{display:grid;gap:10px}.btn{min-height:49px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:12px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary{color:#071426;background:linear-gradient(110deg,#7be6ee,#7aa7ff);box-shadow:0 10px 28px #4f9cff25}.secondary{color:#c5d4eb;border:1px solid var(--line);background:#ffffff06}
-.foot{text-align:center;color:#667b9d;font-size:10px;margin:17px 0 0}
-@media(max-width:760px){.card{grid-template-columns:1fr}.visual{min-height:250px;padding:25px 27px;border-right:0;border-bottom:1px solid var(--line)}.art{position:absolute;right:20px;top:40px;width:160px;opacity:.75}.art svg{width:150px}.visual-bottom strong{font-size:18px;max-width:230px}.visual-bottom p{max-width:230px;font-size:11px}.content{padding:31px 27px}.topbar{margin-bottom:14px}}
-@media(max-width:420px){body{padding:18px 12px}.secure{font-size:9px}.brand{font-size:10px}.visual{min-height:220px}.art{width:125px;right:8px;top:45px}.art svg{width:120px}.content{padding:28px 20px}.item{font-size:11px}}
+:root{--ink:#111827;--muted:#697386;--blue:#315cf5;--blue2:#6887ff;--lime:#d8ff5e;--line:#e7eaf0;--paper:#fff;--bg:#f3f5f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 20px;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#aab3c4 0.7px,transparent .7px);background-size:18px 18px;opacity:.32;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+.wrap{width:min(100%,1060px);position:relative}.nav{display:flex;justify-content:space-between;align-items:center;padding:0 5px 22px}.brand{display:flex;align-items:center;gap:11px;font:700 13px "Space Grotesk",sans-serif;letter-spacing:-.02em}.brandmark{height:39px;width:39px;background:var(--blue);border-radius:12px;display:grid;place-items:center;color:white;box-shadow:0 7px 17px #315cf538}.brand small{display:block;color:#8b93a2;font:700 8px "DM Sans";letter-spacing:.18em;margin-top:2px}.online{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.1em;color:#687386}.online:before{content:"";width:7px;height:7px;border-radius:50%;background:#8da1c2;box-shadow:0 0 0 4px #8da1c21c}
+.layout{display:grid;grid-template-columns:1.02fr .98fr;min-height:610px;background:var(--paper);border:1px solid #e8ebf1;border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #23304a12}
+.hero{position:relative;padding:48px 45px 40px;background:#172a69;color:white;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;right:-240px;top:-210px;background:radial-gradient(circle,#4773ff 0,#3154cf 42%,transparent 70%);opacity:.8}
+.hero:after{content:"";position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;left:-220px;bottom:-240px;border:1px solid #ffffff1c;box-shadow:0 0 0 36px #ffffff08,0 0 0 74px #ffffff06,0 0 0 112px #ffffff04}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.19em;color:#b9caff;display:flex;align-items:center;gap:10px}.kicker span{height:1px;width:24px;background:var(--lime)}
+.hero-copy{position:relative;z-index:1;margin-top:55px}.hero h1{font:700 clamp(42px,5.5vw,64px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.075em;margin:0;max-width:450px}.hero h1 em{font-style:normal;color:var(--lime)}.hero-copy p{max-width:360px;color:#c3cde8;font-size:13px;line-height:1.8;margin:23px 0 0}
+.visual{position:relative;z-index:1;align-self:flex-end;width:100%;max-width:365px;height:180px;margin-top:34px}.orbit{position:absolute;width:150px;height:150px;border:1px solid #ffffff36;border-radius:50%;right:52px;top:8px}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;inset:17px}.orbit:after{inset:36px}.signal{position:absolute;right:89px;top:44px;width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#f3f7ff,#aebfff);display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 20px 45px #07164266}.signal svg{transform:rotate(10deg)}.spark{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 20px #d8ff5e;right:42px;top:30px}.spark.two{width:6px;height:6px;right:228px;top:115px;background:#7be5ff}.mini-label{position:absolute;left:0;bottom:15px;color:#a9bce9;font-size:9px;letter-spacing:.18em;font-weight:800}
+.hero-foot{position:relative;z-index:1;color:#91a6df;font-size:10px;letter-spacing:.06em}
+.main{padding:45px 44px 35px;display:flex;flex-direction:column;justify-content:center}.status{display:inline-flex;align-items:center;gap:8px;width:max-content;border-radius:99px;padding:8px 12px;background:#fff3e7;color:#b75b16;font-size:10px;font-weight:800;letter-spacing:.07em}.status:before{content:"";height:7px;width:7px;background:#f08a38;border-radius:50%;box-shadow:0 0 0 4px #f08a381f}
+.main h2{font:700 31px/1.12 "Space Grotesk",sans-serif;letter-spacing:-.055em;margin:20px 0 10px}.desc{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 27px}
+.detail-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.detail-title strong{font-size:10px;letter-spacing:.13em}.detail-title span{font-size:9px;color:#a0a7b3;letter-spacing:.12em}
+.details{border:1px solid var(--line);border-radius:16px;padding:4px 16px;background:#fbfcfe}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:11px}.row+.row{border-top:1px solid var(--line)}.row span{color:#818a99}.row b{text-align:right;font-weight:700;overflow-wrap:anywhere}.row .bill{font:700 16px "Space Grotesk";color:var(--blue)}
+.note{display:flex;gap:10px;align-items:flex-start;margin:18px 0 20px;color:#788292;font-size:10px;line-height:1.7}.note svg{flex:none;color:var(--blue);margin-top:1px}
+.actions{display:grid;gap:9px}.btn{height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:11px;font-weight:800;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--blue);color:#fff;box-shadow:0 9px 22px #315cf52c}.primary:hover{box-shadow:0 13px 26px #315cf544}.secondary{background:#fff;color:#485366;border:1px solid var(--line)}
+.footer{text-align:center;font-size:9px;color:#a0a7b3;margin-top:17px}
+@media(max-width:760px){body{padding:18px 12px}.layout{grid-template-columns:1fr}.hero{min-height:360px;padding:30px 28px 24px}.hero-copy{margin-top:40px}.hero h1{font-size:clamp(43px,12vw,58px)}.hero-copy p{max-width:300px}.visual{position:absolute;right:15px;bottom:38px;width:180px;height:130px;opacity:.8}.orbit{width:120px;height:120px;right:10px;top:0}.signal{right:45px;top:22px;width:60px;height:60px}.mini-label{left:0;bottom:0;font-size:7px}.hero-foot{margin-top:30px}.main{padding:32px 27px 28px}.main h2{font-size:29px}}
+@media(max-width:390px){.online{font-size:8px}.hero{min-height:340px}.visual{right:0;opacity:.55}.main{padding:27px 20px}.row{font-size:10px}}
 </style>
 </head>
 <body>
-<main class="shell">
-<header class="topbar">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="23" height="23" fill="none"><path d="M3 9.5a14 14 0 0 1 18 0M6.5 13a8.5 8.5 0 0 1 11 0M10 16.5a3.2 3.2 0 0 1 4 0" stroke="#071426" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.4" fill="#071426"/></svg></span><span>DIMENSI NETWORK<small>INTERNET SERVICE</small></span></div>
-  <div class="secure"><i></i> CUSTOMER NOTICE</div>
+<main class="wrap">
+<header class="nav">
+<div class="brand"><span class="brandmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a8.5 8.5 0 0 1 11 0M10 16a3.2 3.2 0 0 1 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/></svg></span><span>DIMENSI NETWORK<small>INTERNET SERVICE PROVIDER</small></span></div>
+<div class="online">CUSTOMER PORTAL</div>
 </header>
-<section class="card">
-  <aside class="visual">
-    <div class="visual-label">NETWORK STATUS / 01</div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 320 300" fill="none">
-        <circle cx="160" cy="145" r="108" stroke="#7bc9f4" stroke-opacity=".16" stroke-width="1.5"/>
-        <circle cx="160" cy="145" r="82" stroke="#7bc9f4" stroke-opacity=".13" stroke-dasharray="4 8"/>
-        <path d="M57 117c57-50 149-50 206 0M83 144c43-37 111-37 154 0M112 171c27-23 69-23 96 0" stroke="#7bd9ed" stroke-width="9" stroke-linecap="round" opacity=".9"/>
-        <path d="M57 117c57-50 149-50 206 0M83 144c43-37 111-37 154 0M112 171c27-23 69-23 96 0" stroke="#d6faff" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="160" cy="207" r="7" fill="#82e8f2"/>
-        <rect x="116" y="89" width="88" height="104" rx="22" fill="#13294c" stroke="#9eddf5" stroke-opacity=".65" stroke-width="2"/>
-        <path d="M137 122h46M137 140h46" stroke="#85b8e9" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-        <path d="M145 161l30-30" stroke="#ffbd70" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="160" cy="145" r="48" fill="#ffbd70" fill-opacity=".1" stroke="#ffbd70" stroke-opacity=".5" stroke-width="1.5"/>
-        <path d="M160 127v21M160 160v1" stroke="#ffd18e" stroke-width="5" stroke-linecap="round"/>
-        <path d="M38 230h244" stroke="#8bc5ed" stroke-opacity=".18"/>
-        <circle cx="74" cy="230" r="3" fill="#70dce9"/><circle cx="246" cy="230" r="3" fill="#70dce9"/>
-      </svg>
-    </div>
-    <div class="visual-bottom"><strong>Koneksi Anda sedang kami jeda.</strong><p>Silakan selesaikan administrasi layanan agar koneksi dapat kembali aktif.</p></div>
-  </aside>
-  <div class="content">
-    <div class="eyebrow"><i class="pulse"></i> Layanan sementara diisolir</div>
-    <h1>Akses internet<br>ditangguhkan.</h1>
-    <p class="lead">Mohon maaf, koneksi internet Anda dinonaktifkan sementara. Silakan periksa rincian tagihan berikut atau hubungi admin kami untuk bantuan.</p>
-    <div class="info-head"><b>RINCIAN PELANGGAN</b><span>ACCOUNT DETAILS</span></div>
-    <div class="details">
-      <div class="item"><span>Nama pelanggan</span><strong id="customer">Pelanggan WiFi</strong></div>
-      <div class="item"><span>ID pelanggan</span><strong id="customerId">—</strong></div>
-      <div class="item"><span>Total tagihan</span><strong class="amount" id="amount">Hubungi admin</strong></div>
-      <div class="item"><span>Jatuh tempo</span><strong id="dueDate">—</strong></div>
-    </div>
-    <p class="hint"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sudah melakukan pembayaran? Kirim bukti pembayaran kepada admin agar status layanan Anda dapat segera diperiksa.</span></p>
-    <div class="actions">
-      <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Hubungi admin via WhatsApp <span>↗</span></a>
-      <a class="btn secondary" href="#" id="reload">Periksa kembali status koneksi</a>
-    </div>
-    <p class="foot">Terima kasih atas kepercayaan Anda kepada Dimensi Network.</p>
-  </div>
+<section class="layout">
+<aside class="hero">
+<div class="kicker"><span></span> INFORMASI LAYANAN</div>
+<div class="hero-copy"><h1>Stay<br>connected.<br><em>Stay ahead.</em></h1><p>Kami ingin pengalaman internet Anda selalu lancar. Selesaikan administrasi layanan untuk kembali terhubung bersama Dimensi Network.</p></div>
+<div class="visual" aria-hidden="true"><div class="orbit"></div><div class="signal"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M4 15c9-8 23-8 32 0M9 21c6-5 16-5 22 0M15 27c3-3 7-3 10 0" stroke="#315cf5" stroke-width="3.4" stroke-linecap="round"/><path d="M20 31v1" stroke="#315cf5" stroke-width="4" stroke-linecap="round"/></svg></div><i class="spark"></i><i class="spark two"></i><div class="mini-label">YOUR CONNECTION MATTERS</div></div>
+<div class="hero-foot">DIMENSI NETWORK © <span id="year"></span></div>
+</aside>
+<div class="main">
+<div class="status">AKSES INTERNET DIJEDA</div>
+<h2>Koneksi Anda<br>sedang ditangguhkan.</h2>
+<p class="desc">Terdapat administrasi layanan yang perlu diselesaikan. Periksa rincian akun di bawah ini atau hubungi tim kami untuk mendapatkan bantuan.</p>
+<div class="detail-title"><strong>RINCIAN AKUN</strong><span>ACCOUNT SUMMARY</span></div>
+<div class="details">
+<div class="row"><span>Nama pelanggan</span><b id="customer">Pelanggan WiFi</b></div>
+<div class="row"><span>ID pelanggan</span><b id="customerId">—</b></div>
+<div class="row"><span>Total tagihan</span><b class="bill" id="amount">Hubungi admin</b></div>
+<div class="row"><span>Jatuh tempo</span><b id="dueDate">—</b></div>
+</div>
+<p class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sudah membayar? Kirim bukti pembayaran ke admin agar status layanan dapat segera diverifikasi.</span></p>
+<div class="actions"><a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Hubungi admin via WhatsApp <span>↗</span></a><a class="btn secondary" href="#" id="reload">Periksa kembali koneksi</a></div>
+<p class="footer">Terima kasih telah menjadi bagian dari Dimensi Network.</p>
+</div>
 </section>
 </main>
 <script>
-  // GANTI dengan nomor WhatsApp admin: kode negara + nomor, tanpa tanda + atau spasi.
-  const NOMOR_WA_ADMIN = "6281234567890";
-  const params = new URLSearchParams(location.search);
-  const get = (key, fallback) => params.get(key)?.trim() || fallback;
-  const nama = get("nama", "Pelanggan WiFi");
-  const id = get("id", "—");
-  const tagihanRaw = get("tagihan", "");
-  const tagihanNumber = Number(tagihanRaw.replace(/[^0-9]/g, ""));
-  const tempo = get("tempo", "—");
-  document.getElementById("customer").textContent = nama;
-  document.getElementById("customerId").textContent = id;
-  document.getElementById("amount").textContent = tagihanRaw && Number.isFinite(tagihanNumber) ? "Rp " + tagihanNumber.toLocaleString("id-ID") : "Hubungi admin";
-  document.getElementById("dueDate").textContent = tempo;
-  const pesan = "Halo Admin, saya " + nama + " (ID: " + id + "). Layanan internet saya sedang diisolir. Mohon bantu cek status layanan saya.";
-  document.getElementById("waLink").href = "https://wa.me/" + NOMOR_WA_ADMIN + "?text=" + encodeURIComponent(pesan);
-  document.getElementById("reload").addEventListener("click", e => { e.preventDefault(); location.reload(); });
+const NOMOR_WA_ADMIN = "6281234567890"; // Ganti dengan nomor WhatsApp admin, tanpa + atau spasi.
+const params=new URLSearchParams(location.search);
+const get=(key,fallback)=>params.get(key)?.trim()||fallback;
+const nama=get("nama","Pelanggan WiFi"),id=get("id","—"),tagihanRaw=get("tagihan",""),tempo=get("tempo","—");
+const tagihanNumber=Number(tagihanRaw.replace(/[^0-9]/g,""));
+document.getElementById("customer").textContent=nama;
+document.getElementById("customerId").textContent=id;
+document.getElementById("amount").textContent=tagihanRaw&&Number.isFinite(tagihanNumber)?"Rp "+tagihanNumber.toLocaleString("id-ID"):"Hubungi admin";
+document.getElementById("dueDate").textContent=tempo;
+document.getElementById("year").textContent=new Date().getFullYear();
+const pesan="Halo Admin, saya "+nama+" (ID: "+id+"). Layanan internet saya sedang ditangguhkan. Mohon bantu cek status layanan saya.";
+document.getElementById("waLink").href="https://wa.me/"+NOMOR_WA_ADMIN+"?text="+encodeURIComponent(pesan);
+document.getElementById("reload").addEventListener("click",e=>{e.preventDefault();location.reload()});
 </script>
 </body>
 </html>
